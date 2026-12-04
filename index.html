@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алгоритмика — школа программирования</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Алгорит<span>мика</span></div>
+  <button id="themeBtn">🌙 Тёмная тема</button>
+</header>
+
+<!-- 1. Вход: имя и пароль -->
+<div id="loginScreen">
+  <div class="login-card">
+    <h1>Вход в Алгоритмику</h1>
+    <div class="sub">Введи имя и пароль, чтобы начать</div>
+    <div class="field">
+      <label>Имя</label>
+      <input id="loginName" placeholder="Твоё имя" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Пароль</label>
+      <input id="loginPass" type="password" placeholder="Пароль">
+    </div>
+    <button class="btn" id="enterBtn">Войти</button>
+    <!-- 2. Надпись «Добро пожаловать» после входа -->
+    <div id="welcomeMsg"></div>
+  </div>
+</div>
+
+<!-- 3. Кабинет с тремя вкладками -->
+<div id="appScreen">
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="tasks">Задания</button>
+      <button class="tab" data-tab="lesson">Онлайн-урок</button>
+      <button class="tab" data-tab="games">Игровая</button>
+    </div>
+
+    <!-- Вкладка 1: Задания -->
+    <div class="panel active" id="panel-tasks">
+      <div class="card">
+        <h3>Задание 1. Первый алгоритм</h3>
+        <p>Составь из блоков путь робота до финиша. Подсказка: сначала «вперёд», потом «поворот».</p>
+      </div>
+      <div class="card">
+        <h3>Задание 2. Циклы</h3>
+        <p>Замени 4 одинаковых блока одним циклом «повторить 4 раза».</p>
+      </div>
+      <div class="card">
+        <h3>Задание 3. Условие</h3>
+        <p>Робот должен повернуть только если впереди стена. Используй блок «если».</p>
+      </div>
+    </div>
+
+    <!-- Вкладка 2: Онлайн-урок (вход по имени) -->
+    <div class="panel" id="panel-lesson">
+      <div class="card" id="lessonGate">
+        <h3>Вход в онлайн-урок</h3>
+        <p>Напиши своё имя, чтобы подключиться к занятию.</p>
+        <input class="mini-input" id="lessonName" placeholder="Твоё имя" autocomplete="off">
+        <button class="btn" id="joinLessonBtn" style="margin-top:12px;">Подключиться</button>
+      </div>
+      <div class="card" id="lessonRoom" style="display:none;">
+        <h3>🎥 Онлайн-урок</h3>
+        <p id="lessonGreeting"></p>
+        <p>Комната открыта. Учитель объясняет тему «Циклы». Задавай вопросы в чате справа.</p>
+        <div style="margin-top:12px;"><span class="chip">чат</span><span class="chip">доска</span><span class="chip">поднять руку</span></div>
+      </div>
+    </div>
+
+    <!-- Вкладка 3: Игровая (создавать и играть) -->
+    <div class="panel" id="panel-games">
+      <div class="card">
+        <h3>Создать игру</h3>
+        <p>Выбери шаблон и собери свою игру из блоков: лабиринт, змейка или космический шутер.</p>
+        <button class="btn" id="createGameBtn" style="margin-top:12px;">Создать новую игру</button>
+      </div>
+      <div class="card">
+        <h3>Мои игры</h3>
+        <p id="myGamesList">Пока пусто. Создай первую игру — она появится здесь.</p>
+      </div>
+      <div class="card">
+        <h3>Играть</h3>
+        <p>Выбери игру из списка и нажми «Играть». Управление: стрелки и пробел.</p>
+        <div style="margin-top:12px;"><span class="chip">лабиринт</span><span class="chip">змейка</span><span class="chip">шутер</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ----- Вход -----
+  const loginScreen = document.getElementById('loginScreen');
+  const appScreen = document.getElementById('appScreen');
+  const welcomeMsg = document.getElementById('welcomeMsg');
+
+  document.getElementById('enterBtn').addEventListener('click', () => {
+    const name = document.getElementById('loginName').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    if (!name || !pass) {
+      welcomeMsg.textContent = 'Заполни имя и пароль.';
+      return;
+    }
+    welcomeMsg.textContent = 'Добро пожаловать, ' + name + '!';
+    loginScreen.style.display = 'none';
+    appScreen.style.display = 'block';
+  });
+
+  document.getElementById('loginPass').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('enterBtn').click();
+  });
+
+  // ----- Переключение вкладок -----
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ----- Онлайн-урок: вход по имени -----
+  document.getElementById('joinLessonBtn').addEventListener('click', () => {
+    const name = document.getElementById('lessonName').value.trim();
+    if (!name) return;
+    document.getElementById('lessonGate').style.display = 'none';
+    document.getElementById('lessonRoom').style.display = 'block';
+    document.getElementById('lessonGreeting').textContent = 'Урок ведёт учитель. Участник: ' + name + '.';
+  });
+
+  // ----- Игровая: создание игры -----
+  const games = [];
+  document.getElementById('createGameBtn').addEventListener('click', () => {
+    const titles = ['Лабиринт', 'Змейка', 'Космический шутер'];
+    const t = titles[Math.floor(Math.random() * titles.length)];
+    games.push(t);
+    document.getElementById('myGamesList').textContent =
+      games.length ? games.map((g, i) => (i + 1) + '. ' + g).join('  |  ') : 'Пока пусто.';
+  });
+
+  // ----- 4. Кнопка переключения белый / чёрный свет -----
+  const themeBtn = document.getElementById('themeBtn');
+  let dark = false;
+  themeBtn.addEventListener('click', () => {
+    dark = !dark;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    themeBtn.textContent = dark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+  });
+</script>
+
+</body>
+</html>
